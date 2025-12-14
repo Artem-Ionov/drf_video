@@ -5,7 +5,7 @@
      название_окружения\Scripts\activate.
 3. Перейдите в желаемую папку и клонируйте git-репозиторий с помощью следующих команд:
      cd путь_к_вашей_папке;
-     git clone git@github.com:Artem-Ionov/django_video.git
+     git clone git@github.com:Artem-Ionov/drf_video.git
 4. Установите необходимые зависимости (указаны в файле requirments.txt). Для этого можно выполнить в терминале команду: 
      pip install -r requirements.txt.
 5. Создайте для проекта базу данных в PostgreSQL.

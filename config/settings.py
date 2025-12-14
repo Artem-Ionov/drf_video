@@ -19,7 +19,8 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    "videos.apps.VideosConfig"
+    "videos.apps.VideosConfig",
+    "rest_framework"
 ]
 
 MIDDLEWARE = [

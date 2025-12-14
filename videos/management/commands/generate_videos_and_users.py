@@ -12,11 +12,14 @@ class Command(BaseCommand):
         users = []
         for i in range(10000):
             users.append(User(username=f"User {i}"))
-        User.objects.bulk_create(users, batch_size=1000)
+        User.objects.bulk_create(users, batch_size=1000, ignore_conflicts=True)
         self.stdout.write(f"Пользователи созданы")
 
+        # Без ignore_conflicts команда работает только один раз
+        # Но с ним, bulk_create возвращает пустой список. Поэтому вручную подгружаем users
+        loaded_users = list(User.objects.all()[:10000])
         videos = []
         for i in range(100000):
-            videos.append(Video(owner=random.choice(users), name=f"Видео {i}", is_published=True))
-        Video.objects.bulk_create(videos, batch_size=1000)
+            videos.append(Video(owner=random.choice(loaded_users), name=f"Видео {i}", is_published=True))
+        Video.objects.bulk_create(videos, batch_size=1000, ignore_conflicts=True)
         self.stdout.write("Видео для пользователей созданы")
